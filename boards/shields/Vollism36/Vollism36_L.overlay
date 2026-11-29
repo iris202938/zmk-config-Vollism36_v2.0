@@ -7,6 +7,7 @@
 #include <zephyr/dt-bindings/input/input-event-codes.h>
 #include <input/processors/sensor_rotation.dtsi>
 #include <input/processors/zmk-input-processor-keybind.dtsi>
+#include <scroll-snap.dtsi>
 // #include <dt-bindings/zmk/input.h>
 
 #define QWE 0
@@ -90,22 +91,203 @@
 			wait-ms = <0>; // 待機時間
 			tap-ms = <50>; // タップ時間
         };
+
+        zip_keybind_keys_file: zip_keybind_keys_file {
+			compatible = "zmk,input-processor-keybind";
+			#input-processor-cells = <0>;
+		track_remainders;
+			bindings = <&nx_pg>  // 右：次ページ切り替え
+					 , <&pr_pg>  // 左：前ページ切り替え
+					 , <&file_r> // 上：ファイルの切り替え逆
+					 , <&file_f> // 下：ファイルの切り替え正
+					 ;
+			tick = <150>;
+			wait-ms = <100>;
+			tap-ms = <50>;
+			mode = <1>;
+        };
     };
 };
+
+//     // Ctrl + A, C: コピー
+// 	ctrl_a_c: ctrl_a_c {
+// 		compatible = "zmk,behavior-macro";
+// 		#binding-cells = <0>;
+// 		bindings
+// 			= <&macro_press &kp LCTRL>
+// 			, <&macro_tap &kp A>, <&macro_release &kp LCTRL>
+// 			, <&macro_tap &kp C>
+// 			;
+// 	};
+//     // Ctrl + A, V: 貼り付け
+// 	ctrl_a_v: ctrl_a_v {
+// 		compatible = "zmk,behavior-macro";
+// 		#binding-cells = <0>;
+// 		bindings
+// 			= <&macro_press &kp LCTRL>
+// 			, <&macro_tap &kp A>, <&macro_release &kp LCTRL>
+// 			, <&macro_tap &kp V>
+// 			;
+// 	};
+//     // Ctrl + D, F: ツイスト線
+// 	ctrl_d_f: ctrl_d_f {
+// 		compatible = "zmk,behavior-macro";
+// 		#binding-cells = <0>;
+// 		bindings
+// 			= <&macro_press &kp LCTRL>
+// 			, <&macro_tap &kp D>, <&macro_release &kp LCTRL>
+// 			, <&macro_tap &kp F>
+// 			;
+// 	};
+//     // Ctrl + D, W: 一時補助線全削除
+// 	ctrl_d_w: ctrl_d_w {
+// 		compatible = "zmk,behavior-macro";
+// 		#binding-cells = <0>;
+// 		bindings
+// 			= <&macro_press &kp LCTRL>
+// 			, <&macro_tap &kp D>, <&macro_release &kp LCTRL>
+// 			, <&macro_tap &kp W>
+// 			;
+// 	};
+//     // Ctrl + F, N: 未設定
+// 	ctrl_f_n: ctrl_f_n {
+// 		compatible = "zmk,behavior-macro";
+// 		#binding-cells = <0>;
+// 		bindings
+// 			= <&macro_press &kp LCTRL>
+// 			, <&macro_tap &kp F>, <&macro_release &kp LCTRL>
+// 			, <&macro_tap &kp N>
+// 			;
+// 	};
+//     // Ctrl + D, R: 接続点
+// 	ctrl_d_r: ctrl_d_r {
+// 		compatible = "zmk,behavior-macro";
+// 		#binding-cells = <0>;
+// 		bindings
+// 			= <&macro_press &kp LCTRL>
+// 			, <&macro_tap &kp D>, <&macro_release &kp LCTRL>
+// 			, <&macro_tap &kp R>
+// 			;
+// 	};
+//     // Ctrl + D, N: 三相線番
+// 	ctrl_d_n: ctrl_d_n {
+// 		compatible = "zmk,behavior-macro";
+// 		#binding-cells = <0>;
+// 		bindings
+// 			= <&macro_press &kp LCTRL>
+// 			, <&macro_tap &kp D>, <&macro_release &kp LCTRL>
+// 			, <&macro_tap &kp N>
+// 			;
+// 	};
+//     // Ctrl + F, R: 未設定
+// 	ctrl_f_r: ctrl_f_r {
+// 		compatible = "zmk,behavior-macro";
+// 		#binding-cells = <0>;
+// 		bindings
+// 			= <&macro_press &kp LCTRL>
+// 			, <&macro_tap &kp F>, <&macro_release &kp LCTRL>
+// 			, <&macro_tap &kp R>
+// 			;
+// 	};
+//     // Ctrl + D, A: 拡大・縮小
+// 	ctrl_d_a: ctrl_d_a {
+// 		compatible = "zmk,behavior-macro";
+// 		#binding-cells = <0>;
+// 		bindings
+// 			= <&macro_press &kp LCTRL>
+// 			, <&macro_tap &kp D>, <&macro_release &kp LCTRL>
+// 			, <&macro_tap &kp A>
+// 			;
+// 	};
+//     ctrl_alt_s: ctrl_alt_s { // シンボル一覧(AHK)
+// 		compatible = "zmk,behavior-macro";
+// 		#binding-cells = <0>;
+// 		bindings
+// 			= <&macro_press &kp LCTRL>
+// 			// , <&macro_wait_time 40>
+// 			, <&macro_press &kp LALT>
+// 			, <&macro_tap &kp S>
+// 			, <&macro_release &kp LALT>
+// 			// , <&macro_wait_time 40>
+// 			, <&macro_release &kp LCTRL>
+// 			// , <&to WIN> // ADJWのベースレイヤー（例としてWINレイヤー）に戻る※rsewレイヤロック強制解除用
+// 			;
+// 	};	
+
+
+
+// behaviors {
+//     rrsew_right: input_right {
+//             compatible = "zmk,behavior-mod-morph";
+//             #binding-cells = <0>;
+//             bindings = <&kp C>, <&kp LA(END)>; // 右：複写／移動右90度回転[AHK]
+//             mods = <(MOD_LSFT|MOD_RSFT)>;
+//     };
+//     rrsew_left: input_left {
+//             compatible = "zmk,behavior-mod-morph";
+//             #binding-cells = <0>;
+//             bindings = <&kp D>, <&kp LA(HOME)>; // 左：削除／移動左90度回転[AHK]
+//             mods = <(MOD_LSFT|MOD_RSFT)>;
+//     };
+//     rrsew_up: input_up {
+//             compatible = "zmk,behavior-mod-morph";
+//             #binding-cells = <0>;
+//             bindings = <&kp A>, <&ctrl_a_c>; // 上：領域移動／コピー[ctrl+a+c]
+//             mods = <(MOD_LSFT|MOD_RSFT)>;// 上：領域移動
+//     };
+//     rrsew_down: input_down {
+//             compatible = "zmk,behavior-mod-morph";
+//             #binding-cells = <0>;
+//             bindings = <&kp Z>, <&ctrl_a_v>; // 下：属性変更／貼付け[ctrl+a+v]
+//             mods = <(MOD_LSFT|MOD_RSFT)>;
+//     };
+//     radjw_right: radjw_right {
+//             compatible = "zmk,behavior-mod-morph";
+//             #binding-cells = <0>;
+//             bindings = <&ctrl_d_f>, <&ctrl_d_w>; // 右：多相結線／渡りページ編集
+//             mods = <(MOD_LSFT|MOD_RSFT)>;
+//     };
+//     radjw_left: radjw_left {
+//             compatible = "zmk,behavior-mod-morph";
+//             #binding-cells = <0>;
+//             bindings = <&ctrl_f_n>, <&ctrl_d_r>; // 左：三相線番／リファレンス編集
+//             mods = <(MOD_LSFT|MOD_RSFT)>;
+//     };
+//     radjw_up: radjw_up {
+//             compatible = "zmk,behavior-mod-morph";
+//             #binding-cells = <0>;
+//             bindings = <&ctrl_d_n>, <&ctrl_f_r>; // 上：自動線番／R枠変更
+//             mods = <(MOD_LSFT|MOD_RSFT)>;// 上：領域移動
+//     };
+//     radjw_down: radjw_down {
+//             compatible = "zmk,behavior-mod-morph";
+//             #binding-cells = <0>;
+//             bindings = <&ctrl_d_a>, <&ctrl_alt_s>; // 下：ツイスト線／シンボル一覧[AHK]
+//             mods = <(MOD_LSFT|MOD_RSFT)>;
+//     };
+// };
 
 &trackball_listener {
     status = "okay";
     device = <&trackball>;
 
         /* ==========================================================
-        Layer 23: BLE (通常マウス)
+        Layer 23: BLE (ファイル切替・ページ切替)
         ========================================================== */
         l_ble {
-            layers = <BLE>;
+            layers = <BLE>; 
             input-processors = 
                 <&sensor_rotation>,
                 <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT)>,
-                <&zip_xy_scaler 100 100>; // スケーリング（100/100）
+                <&zip_xy_scaler 200 100>, 
+                <&zip_keybind_keys_file>;
+            process-next;
+        };
+
+        l_ble_prevent {
+            layers = <BLE>;
+            input-processors = 
+                <&zip_xy_scaler 0 1>;
         };
 
         /* ==========================================================
@@ -131,6 +313,7 @@
                 <&zip_xy_transform (INPUT_TRANSFORM_Y_INVERT)>,
                 <&zip_xy_scaler 1 30>,
                 <&zip_xy_to_scroll_mapper>,
+                <&zip_scroll_snap>,
                 <&zip_xy_scaler 0 1>; 
         };
 
@@ -145,6 +328,7 @@
                 <&zip_xy_transform (INPUT_TRANSFORM_Y_INVERT)>,
                 <&zip_xy_scaler 1 30>,
                 <&zip_xy_to_scroll_mapper>,
+                <&zip_scroll_snap>,
                 <&zip_xy_scaler 0 1>; 
         };
 
@@ -159,6 +343,7 @@
                 <&zip_xy_transform (INPUT_TRANSFORM_Y_INVERT)>,
                 <&zip_xy_scaler 1 30>,
                 <&zip_xy_to_scroll_mapper>,
+                <&zip_scroll_snap>,
                 <&zip_xy_scaler 0 1>; 
         };
 
@@ -265,6 +450,7 @@
                 <&zip_xy_transform (INPUT_TRANSFORM_Y_INVERT)>,
                 <&zip_xy_scaler 1 30>,
                 <&zip_xy_to_scroll_mapper>,
+                <&zip_scroll_snap>,
                 <&zip_xy_scaler 0 1>; 
         };
 
@@ -279,6 +465,7 @@
                 <&zip_xy_transform (INPUT_TRANSFORM_Y_INVERT)>,
                 <&zip_xy_scaler 1 30>,
                 <&zip_xy_to_scroll_mapper>,
+                <&zip_scroll_snap>,
                 <&zip_xy_scaler 0 1>; 
         };
 
@@ -293,6 +480,7 @@
                 <&zip_xy_transform (INPUT_TRANSFORM_Y_INVERT)>,
                 <&zip_xy_scaler 1 30>,
                 <&zip_xy_to_scroll_mapper>,
+                <&zip_scroll_snap>,
                 <&zip_xy_scaler 0 1>; 
         };
 
@@ -426,6 +614,7 @@
 &zip_temp_layer {
     excluded-positions = <
         18 // RCTRL
+        22 // MB1
         24 // MB1
         26 // MB2
         27 // MB3
@@ -480,6 +669,20 @@
 			wait-ms = <0>; // 待機時間
 			tap-ms = <50>; // タップ時間
 	};
+    zip_keybind_keys_ECAD: zip_keybind_keys_ECAD {
+			compatible = "zmk,input-processor-keybind";
+			#input-processor-cells = <0>;
+		// track_remainders;
+			bindings 
+                = <&nx_pg>
+				, <&pr_pg>
+				, <&file_r>
+				, <&file_f>
+				;
+			tick = <100>; // ティック間隔
+			wait-ms = <5>; // 待機時間
+			tap-ms = <40>; // タップ時間
+	};
     zip_keybind_keys_freecad: zip_keybind_keys_freecad {
 		compatible = "zmk,input-processor-keybind";
 		#input-processor-cells = <0>;
@@ -516,12 +719,16 @@
 		};
         r_layer22 {
 			layers = <AML>; // レイヤー22がアクティブな場合
-			input-processors = <&zip_keybind_keys_freecad>; // zip_keybind_keys_freecad を使用
-			process-next;
-		};
-		r_layer22-prevent {
-			layers = <AML>; // レイヤー22がアクティブな場合
-			input-processors = <&zip_xy_scaler 0 1>; // ジョイスティックの動きをゼロにスケーリング（無効化）
+            input-processors = <&zip_xy_transform (INPUT_TRANSFORM_Y_INVERT)>
+							,  <&zip_xy_scaler 4 100> // スケーリング（4/100）
+							,  <&zip_xy_to_scroll_mapper> // スクロールイベントにマッピング
+							,  <&zip_scroll_snap>;
+		// 	input-processors = <&zip_keybind_keys_freecad>; // zip_keybind_keys_freecad を使用
+		// 	process-next;
+		// };
+		// r_layer22-prevent {
+		// 	layers = <AML>; // レイヤー22がアクティブな場合
+		// 	input-processors = <&zip_xy_scaler 0 1>; // ジョイスティックの動きをゼロにスケーリング（無効化）
 		};
 		r_layer21 {
 			layers = <WINS>; // レイヤー21がアクティブな場合
@@ -559,6 +766,15 @@
 			layers = <NUM>; // レイヤー18がアクティブな場合
 			input-processors = <&zip_xy_scaler 0 1>; // ジョイスティックの動きをゼロにスケーリング（無効化）
 		};
+		r_layer17 {
+			layers = <MOVW>; // レイヤー17がアクティブな場合
+			input-processors = <&zip_keybind_keys_directionM>; // zip_keybind_keys_directionM を使用
+			process-next; // 他のプロセッサも処理を継続
+		};
+		r_layer17-prevent {
+			layers = <MOVW>; // レイヤー17がアクティブな場合
+			input-processors = <&zip_xy_scaler 0 1>; // ジョイスティックの動きをゼロにスケーリング（無効化）
+		};
 		r_layer16 {
 			layers = <MOVL>; // レイヤー16がアクティブな場合
 			input-processors = <&zip_keybind_keys_directionM>; // zip_keybind_keys_directionM を使用
@@ -577,52 +793,80 @@
 			layers = <MOV>; // レイヤー15がアクティブな場合
 			input-processors = <&zip_xy_scaler 0 1>; // ジョイスティックの動きをゼロにスケーリング（無効化）
 		};
-		r_mouse_speed_full_l {
+        layer14 {
+			layers = <ADJW>; // レイヤー14がアクティブな場合
+			input-processors = <&zip_xy_transform (0)> // 変換なし (Y軸反転を無効化)
+							, <&zip_xy_scaler 80 100>; // 速度を80/100に設定 (乗数80, 除数100)
+		};
+		layer13 {
 			layers = <ADJL>; // レイヤー13がアクティブな場合
-			input-processors = <&zip_xy_transform (INPUT_TRANSFORM_Y_INVERT)>
+			input-processors = <&zip_xy_transform (0)> // 変換なし (Y軸反転を無効化)
 							, <&zip_xy_scaler 80 100>; // 速度を80/100に設定 (乗数80, 除数100)
 		};
-		r_mouse_speed_full {
+		r_layer12 {
 			layers = <ADJ>; // レイヤー12がアクティブな場合
-            input-processors = <&zip_xy_transform (INPUT_TRANSFORM_Y_INVERT)>
+            input-processors = <&zip_xy_transform (0)> // 変換なし (Y軸反転を無効化)
 							, <&zip_xy_scaler 80 100>; // 速度を80/100に設定 (乗数80, 除数100)
 		};
-		r_layer10_l {
-			layers = <RSEL>; // レイヤー10がアクティブな場合
-			input-processors = <&zip_keybind_keys_directionM>; // zip_keybind_keys_directionM を使用
-			process-next; // 他のプロセッサも処理を継続
+        r_layer11 {
+			layers = <RSEW>; // レイヤー11がアクティブな場合
+            input-processors = <&zip_xy_transform (0)> // 変換なし (Y軸反転を無効化)
+							,  <&zip_xy_scaler 100 100> // 速度を100/100に設定 (乗数100, 除数100)
+							// ,  <&zip_temp_layer AML 100000>
+                            ;
+			// input-processors = <&zip_keybind_keys_directionM>; // zip_keybind_keys_directionM を使用
+			// process-next; // 他のプロセッサも処理を継続
 		};
-		r_layer10_l-prevent {
+		// r_layer11-prevent {
+		// 	layers = <RSEW>; // レイヤー11がアクティブな場合
+		// 	input-processors = <&zip_xy_scaler 0 1>; // ジョイスティックの動きをゼロにスケーリング（無効化）
+		// };
+		r_layer10 {
 			layers = <RSEL>; // レイヤー10がアクティブな場合
-			input-processors = <&zip_xy_scaler 0 1>; // ジョイスティックの動きをゼロにスケーリング（無効化）
+            input-processors = <&zip_xy_transform (0)> // 変換なし (Y軸反転を無効化)
+							,  <&zip_xy_scaler 100 100> // 速度を100/100に設定 (乗数100, 除数100)
+							// ,  <&zip_temp_layer AML 100000>
+                            ;
+			// input-processors = <&zip_keybind_keys_directionM>; // zip_keybind_keys_directionM を使用
+			// process-next; // 他のプロセッサも処理を継続
 		};
+		// r_layer10-prevent {
+		// 	layers = <RSEL>; // レイヤー10がアクティブな場合
+		// 	input-processors = <&zip_xy_scaler 0 1>; // ジョイスティックの動きをゼロにスケーリング（無効化）
+		// };
 		r_layer9 {
 			layers = <RSE>; // レイヤー9がアクティブな場合
-			input-processors = <&zip_keybind_keys_directionM>; // zip_keybind_keys_directionM を使用
-			process-next; // 他のプロセッサも処理を継続
+            input-processors = <&zip_xy_transform (0)> // 変換なし (Y軸反転を無効化)
+							,  <&zip_xy_scaler 90 100> // 速度を90/100に設定 (乗数90, 除数100)
+                            // ,  <&zip_temp_layer AML 100000>
+                            ;
+			// input-processors = <&zip_keybind_keys_directionM>; // zip_keybind_keys_directionM を使用
+			// process-next; // 他のプロセッサも処理を継続
 		};
-		r_layer9-prevent {
-			layers = <RSE>; // レイヤー9がアクティブな場合
-			input-processors = <&zip_xy_scaler 0 1>; // ジョイスティックの動きをゼロにスケーリング（無効化）
-		};
-		r_scroll_w {
+		// r_layer9-prevent {
+		// 	layers = <RSE>; // レイヤー9がアクティブな場合
+		// 	input-processors = <&zip_xy_scaler 0 1>; // ジョイスティックの動きをゼロにスケーリング（無効化）
+		// };
+		r_layer8 {
 			layers = <LWRW>; // レイヤー8がアクティブな場合
 			input-processors = <&zip_xy_transform (INPUT_TRANSFORM_Y_INVERT)>
-							, <&zip_xy_scaler 18 100> // スケーリング（18/100）
-							, <&zip_xy_to_scroll_mapper>; // スクロールイベントにマッピング
+							,  <&zip_xy_scaler 8 100> // スケーリング（8/100）
+							,  <&zip_xy_to_scroll_mapper> // スクロールイベントにマッピング
+							,  <&zip_scroll_snap>;
 		};
-		r_scroll_l {
+		r_layer7 {
 			layers = <LWRL>; // レイヤー7がアクティブな場合
             input-processors = <&zip_xy_scaler 40 100>; // 速度を40/100に設定 (乗数40, 除数100)
 			// input-processors = <&zip_xy_transform (INPUT_TRANSFORM_Y_INVERT)>
-			// 				, <&zip_xy_scaler 18 100> // スケーリング（18/100）
+			// 				, <&zip_xy_scaler 8 100> // スケーリング（8/100）
 			// 				, <&zip_xy_to_scroll_mapper>; // スクロールイベントにマッピング
 		};
-		r_scroll {
+		r_layer6 {
 			layers = <LWR>; // レイヤー6がアクティブな場合
 			input-processors = <&zip_xy_transform (INPUT_TRANSFORM_Y_INVERT)>
-							, <&zip_xy_scaler 8 100> // スケーリング（8/100）
-							, <&zip_xy_to_scroll_mapper>; // スクロールイベントにマッピング
+							,  <&zip_xy_scaler 8 100> // スケーリング（8/100）
+							,  <&zip_xy_to_scroll_mapper> // スクロールイベントにマッピング
+							,  <&zip_scroll_snap>;
 		};
 		r_layer5 {
 			layers = <WIN>; // レイヤー5がアクティブな場合
@@ -633,41 +877,44 @@
 			layers = <WIN>; // レイヤー5がアクティブな場合
 			input-processors = <&zip_xy_scaler 0 1>; // ジョイスティックの動きをゼロにスケーリング（無効化）
 		};
-		r_cad {
+		r_layer4 {
 			layers = <CAD>; // レイヤー4がアクティブな場合
 			input-processors = <&zip_keybind_keys_directionM>; // zip_keybind_keys_directionM を使用
 			process-next;
 		};
-		r_cad-prevent {
+		r_layer4-prevent {
 			layers = <CAD>; // レイヤー4がアクティブな場合
 			input-processors = <&zip_xy_scaler 0 1>; // ジョイスティックの動きをゼロにスケーリング（無効化）
 		};
-		r_nicl {
+		r_layer3 {
 			layers = <NICL>; // レイヤー3がアクティブな場合
 			input-processors = <&zip_xy_transform (INPUT_TRANSFORM_Y_INVERT)>
 							, <&zip_xy_scaler 16 100> // スケーリング（16/100）
-							, <&zip_xy_to_scroll_mapper>; // スクロールイベントにマッピング
+							, <&zip_xy_to_scroll_mapper> // スクロールイベントにマッピング
+							, <&zip_scroll_snap>;
 		};
-        r_lin {
+        r_layer2 {
 			layers = <LIN>; // レイヤー2がアクティブな場合
             input-processors = <&zip_keybind_keys_directionM>; // zip_keybind_keys_directionM を使用
             process-next;
         };
-        r_lin-prevent {
+        r_layer2-prevent {
 			layers = <LIN>; // レイヤー2がアクティブな場合
 			input-processors = <&zip_xy_scaler 0 1>; // ジョイスティックの動きをゼロにスケーリング（無効化）
 		};
-		r_nic {
-			layers = <NIC>; // レイヤー2がアクティブな場合
+		r_layer1 {
+			layers = <NIC>; // レイヤー1がアクティブな場合
 			input-processors = <&zip_xy_transform (INPUT_TRANSFORM_Y_INVERT)>
 							, <&zip_xy_scaler 8 100> // スケーリング（8/100）
-							, <&zip_xy_to_scroll_mapper>; // スクロールイベントにマッピング
+							, <&zip_xy_to_scroll_mapper> // スクロールイベントにマッピング
+							, <&zip_scroll_snap>;
 		};
-		r_default {
+		r_layer0 {
             layers = <QWE>;
             input-processors = <&zip_xy_transform (INPUT_TRANSFORM_Y_INVERT)>
                             , <&zip_xy_scaler 4 100> // スケーリング（4/100）
-                            , <&zip_xy_to_scroll_mapper>; // スクロールイベントにマッピング
-        };
+		                    , <&zip_xy_to_scroll_mapper> // スクロールイベントにマッピング
+		                    , <&zip_scroll_snap>;
+		};
     };
 };

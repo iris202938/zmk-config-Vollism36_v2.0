@@ -209,6 +209,12 @@
                     layers = <QWE LIN CAD>;
                     timeout-ms = <80>;
                 };
+                combo_minus {
+                    bindings = <&kp MINUS>;
+                    key-positions = <8 9>;
+                    layers = <QWE LIN CAD>;
+                    timeout-ms = <80>;
+                };
                 alt_slash {
                     bindings = <&file_f>;
                     key-positions = <17 28>;
@@ -769,6 +775,60 @@
                     bindings = <&k_tab_minus_10>;
                     key-positions = <34 24 18>;
                     layers = <NUMW>;
+                    timeout-ms = <80>;
+                };
+                combo_ctrl_f_e {  // ECAD閉じる
+                    bindings = <&ctrl_f_e>;
+                    key-positions = <2 12>; // E,Dのキー位置に書き換えてください
+                    layers = <LWRW>;
+                    timeout-ms = <80>;
+                };
+                combo_ctrl_f_s {  // ECAD上書き保存
+                    bindings = <&ctrl_f_s>;
+                    key-positions = <1 11>; // W,Sのキー位置に書き換えてください
+                    layers = <LWRW>;
+                    timeout-ms = <80>;
+                };
+                combo_z_blue {  // ECAD属性変更 青
+                    bindings = <&z_blue>;
+                    key-positions = <19 23>; // Z,Bのキー位置に書き換えてください
+                    layers = <LWRW>;
+                    timeout-ms = <80>;
+                };
+                combo_z_red {  // ECAD属性変更 赤
+                    bindings = <&z_red>;
+                    key-positions = <19 3>; // Z,Rのキー位置に書き換えてください
+                    layers = <LWRW>;
+                    timeout-ms = <80>;
+                };
+                combo_z_green {  // ECAD属性変更 緑
+                    bindings = <&z_green>;
+                    key-positions = <19 29>; // Z,Gのキー位置に書き換えてください
+                    layers = <LWRW>;
+                    timeout-ms = <80>;
+                };
+                combo_z_light_blue {  // ECAD属性変更 薄青
+                    bindings = <&z_light_blue>;
+                    key-positions = <19 17>; // Z,Lのキー位置に書き換えてください
+                    layers = <LWRW>;
+                    timeout-ms = <80>;
+                };
+                combo_z_yellow {  // ECAD属性変更 黄
+                    bindings = <&z_yellow>;
+                    key-positions = <19 5>; // Z,Yのキー位置に書き換えてください
+                    layers = <LWRW>;
+                    timeout-ms = <80>;
+                };
+                combo_z_white {  // ECAD属性変更 白
+                    bindings = <&z_white>;
+                    key-positions = <19 1>; // Z,Wのキー位置に書き換えてください
+                    layers = <LWRW>;
+                    timeout-ms = <80>;
+                };
+                combo_macro_unzip {  // 解凍
+                    bindings = <&macro_unzip>;
+                    key-positions = <13 22>; // F,Vのキー位置に書き換えてください
+                    layers = <ADJL ADJW>;
                     timeout-ms = <80>;
                 };
                 // exl_ecd_paste {
@@ -3534,6 +3594,14 @@
                         , <&macro_tap     &kp S>
                         ;
                 };
+                // 修飾キーを強制解除するマクロの定義
+                clear_mods: clear_mods {
+                    compatible = "zmk,behavior-macro";
+                    #binding-cells = <0>;
+                    bindings
+                        = <&macro_release &kp LSHFT &kp RSHFT &kp LCTRL &kp RCTRL &kp LALT &kp RALT &kp LGUI &kp RGUI>
+                        ;
+                };
                 // mb3_mb1: mb3_mb1 { //FreeCADのマウスボタン3+1 (トグル動作例)
                 //     compatible = "zmk,behavior-macro";
                 //     #binding-cells = <0>;
@@ -4213,10 +4281,27 @@
                 ctrl_d_k: ctrl_d_k {
                     compatible = "zmk,behavior-macro";
                     #binding-cells = <0>;
+                    wait-ms = <30>;
+                    tap-ms = <40>;
                     bindings
                         = <&macro_press &kp LCTRL>
                         , <&macro_tap &kp D>, <&macro_release &kp LCTRL>
                         , <&macro_tap &kp K>
+                        , <&macro_wait_time 100>
+                        , <&macro_tap &kp TAB> //1
+                        , <&macro_tap &kp TAB> //2
+                        , <&macro_tap &kp TAB> //3
+                        , <&macro_tap &kp TAB> //4
+                        , <&macro_tap &kp TAB> //5
+                        , <&macro_tap &kp TAB> //6
+                        , <&macro_tap &kp TAB> //7
+                        , <&macro_tap &kp TAB> //8
+                        , <&macro_tap &kp TAB> //9
+                        , <&macro_tap &kp TAB> //10
+                        , <&macro_wait_time 100>
+                        , <&macro_tap &kp N1>
+                        // , <&macro_wait_time 100>
+                        // , <&macro_tap &kp ENTER>
                         ;
                 };
 
@@ -4798,6 +4883,122 @@
                         , <&macro_release &kp LALT>
                         ;
                 };
+                z_blue: z_blue { // ECAD属性変更 青
+                    compatible = "zmk,behavior-macro";
+                    wait-ms = <30>;
+                    tap-ms = <30>;
+                    #binding-cells = <0>;
+                    bindings
+                        // = <&macro_tap &kp Z>
+                        // , <&macro_tap &mkp MB1>
+                        = <&macro_tap &kp ENTER>
+                        , <&macro_wait_time 80>
+                        , <&macro_tap &kp DOWN> // 下1
+                        , <&macro_tap &kp DOWN> // 下2
+                        , <&macro_tap &kp DOWN> // 青
+                        , <&macro_tap &kp ENTER>
+                        ;
+                };
+                z_red: z_red { // ECAD属性変更 赤
+                    compatible = "zmk,behavior-macro";
+                    wait-ms = <30>;
+                    tap-ms = <30>;
+                    #binding-cells = <0>;
+                    bindings
+                        // = <&macro_tap &kp Z>
+                        // , <&macro_tap &mkp MB1>
+                        = <&macro_tap &kp ENTER>
+                        , <&macro_wait_time 80>
+                        , <&macro_tap &kp DOWN> // 下1
+                        , <&macro_tap &kp DOWN> // 下2
+                        , <&macro_tap &kp DOWN> // 青
+                        , <&macro_tap &kp RIGHT> // 赤
+                        , <&macro_tap &kp ENTER>
+                        ;
+                };
+                z_green: z_green { // ECAD属性変更 緑
+                    compatible = "zmk,behavior-macro";
+                    wait-ms = <30>;
+                    tap-ms = <30>;
+                    #binding-cells = <0>;
+                    bindings
+                        // = <&macro_tap &kp Z>
+                        // , <&macro_tap &mkp MB1>
+                        = <&macro_tap &kp ENTER>
+                        , <&macro_wait_time 80>
+                        , <&macro_tap &kp DOWN> // 下1
+                        , <&macro_tap &kp DOWN> // 下2
+                        , <&macro_tap &kp DOWN> // 青
+                        , <&macro_tap &kp RIGHT> // 赤
+                        , <&macro_tap &kp RIGHT> // ピンク
+                        , <&macro_tap &kp RIGHT> // 緑
+                        , <&macro_tap &kp ENTER>
+                        ;
+                };
+                z_light_blue: z_light_blue { // ECAD属性変更 薄青
+                    compatible = "zmk,behavior-macro";
+                    wait-ms = <30>;
+                    tap-ms = <30>;
+                    #binding-cells = <0>;
+                    bindings
+                        // = <&macro_tap &kp Z>
+                        // , <&macro_tap &mkp MB1>
+                        = <&macro_tap &kp ENTER>
+                        , <&macro_wait_time 80>
+                        , <&macro_tap &kp DOWN> // 下1
+                        , <&macro_tap &kp DOWN> // 下2
+                        , <&macro_tap &kp DOWN> // 青
+                        , <&macro_tap &kp RIGHT> // 赤
+                        , <&macro_tap &kp RIGHT> // ピンク
+                        , <&macro_tap &kp RIGHT> // 緑
+                        , <&macro_tap &kp RIGHT> // 薄青
+                        , <&macro_tap &kp ENTER>
+                        ;
+                };
+                z_yellow: z_yellow { // ECAD属性変更 黄
+                    compatible = "zmk,behavior-macro";
+                    wait-ms = <30>;
+                    tap-ms = <30>;
+                    #binding-cells = <0>;
+                    bindings
+                        // = <&macro_tap &kp Z>
+                        // , <&macro_tap &mkp MB1>
+                        = <&macro_tap &kp ENTER>
+                        , <&macro_wait_time 80>
+                        , <&macro_tap &kp DOWN> // 下1
+                        , <&macro_tap &kp DOWN> // 下2
+                        , <&macro_tap &kp DOWN> // 青
+                        , <&macro_tap &kp RIGHT> // 赤
+                        , <&macro_tap &kp RIGHT> // ピンク
+                        , <&macro_tap &kp RIGHT> // 緑
+                        , <&macro_tap &kp RIGHT> // 薄青
+                        , <&macro_tap &kp RIGHT> // 黄
+                        , <&macro_tap &kp ENTER>
+                        ;
+                };
+                z_white: z_white { // ECAD属性変更 白
+                    compatible = "zmk,behavior-macro";
+                    wait-ms = <30>;
+                    tap-ms = <30>;
+                    #binding-cells = <0>;
+                    bindings
+                        // = <&macro_tap &kp Z>
+                        // , <&macro_tap &mkp MB1>
+                        = <&macro_tap &kp ENTER>
+                        , <&macro_wait_time 80>
+                        , <&macro_tap &kp DOWN> // 下1
+                        , <&macro_tap &kp DOWN> // 下2
+                        , <&macro_tap &kp DOWN> // 青
+                        , <&macro_tap &kp RIGHT> // 赤
+                        , <&macro_tap &kp RIGHT> // ピンク
+                        , <&macro_tap &kp RIGHT> // 緑
+                        , <&macro_tap &kp RIGHT> // 薄青
+                        , <&macro_tap &kp RIGHT> // 黄
+                        , <&macro_tap &kp RIGHT> // 白
+                        , <&macro_tap &kp ENTER>
+                        ;
+                };
+                
                 tab_1: tab_1 { // TAB*回数
                     compatible = "zmk,behavior-macro";
                     wait-ms = <30>;
@@ -5270,6 +5471,19 @@
                         , <&macro_tap &kp O>         // 書式(Format)
                         , <&macro_tap &kp R>;        // シート名の変更(Rename)
                 };
+                // 解凍
+                macro_unzip: macro_unzip {
+                    compatible = "zmk,behavior-macro";
+                    #binding-cells = <0>;
+                    wait-ms = <50>;
+                    tap-ms = <30>;
+                    bindings
+                        = <&macro_tap &kp K_APP>
+                        , <&macro_tap &kp LALT>
+                        , <&macro_tap &kp T>
+                        , <&macro_tap &kp N2>
+                        ;
+                };
                 sk_shft: sk_shft {
                     compatible = "zmk,behavior-macro";
                     #binding-cells = <0>;
@@ -5591,7 +5805,7 @@
                 // +---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------
                     &trans          &trans          &trans          &trans          &trans                                          &trans          &trans          &trans          &trans          &trans
                     &trans          &trans          &trans          &trans                                                          &trans          &trans          &trans          &trans          &kp RCTRL
-                    &trans          &trans          &trans          &trans                                          &trans          &mkp MB1        &trans          &mkp MB3        &mkp MB2        &mt_s LALT SLASH
+                    &trans          &trans          &trans          &mkp MB1                                        &trans          &mkp MB1        &trans          &mkp MB3        &mkp MB2        &mt_s LALT SLASH
                                                     &trans          &trans          &mt LCTRL SPACE &trans          &trans          &kp RSHFT       &trans
                     >;
                     sensor-bindings = <&win_enc>;
@@ -5600,10 +5814,10 @@
                 BLE {
                     bindings = <
                 // +---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------
-                    &sys_reset      &bootloader     &kp INT3        &kp INT6        &bt BT_CLR_ALL                                  &bt BT_CLR_ALL  &m_hi_con   	&kp GRAVE       &bootloader     &sys_reset
+                    &clear_mods     &bootloader     &kp INT3        &kp INT6        &mkp MB2                                        &bt BT_CLR_ALL  &m_hi_con   	&kp GRAVE       &bootloader     &sys_reset
                     &kp LC(LG(T))   &kp LC(LG(C))   &kp LC(LG(P))   &kp LC(LG(G))                                                   &trans          &kp LC(LG(E))   &kp LC(LG(A))   &kp LC(LG(L))   &kp LC(LG(X))
                     &bt BT_SEL 0    &bt BT_SEL 1    &bt BT_SEL 2    &bt BT_SEL 3                                    &bootloader     &bootloader     &bt4_lLIN       &kp TILDE       &kp TILDE2      &kp K_CALC
-                                                    &trans          &trans          &kp LS(LG(F23)) &bt BT_CLR      &bt BT_CLR      &kp LA(LG(G))   &trans
+                                                    &trans          &trans          &mkp MB3        &mkp MB1        &bt BT_CLR      &kp LA(LG(G))   &trans
                     >;
                     sensor-bindings = <&win_enc>;
                 };
