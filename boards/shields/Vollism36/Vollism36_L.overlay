@@ -406,15 +406,22 @@
         };
 
         /* ==========================================================
-        Layer 14: ADJW (通常マウス)
+        Layer 14: ADJW (方向キー変換)
         ========================================================== */
         l_adjw {
+            layers = <ADJW>; 
+            input-processors = 
+                <&sensor_rotation>, 
+                <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT)>,
+                <&zip_xy_scaler 100 100>,
+                <&xy_to_keys>;
+            process-next;
+        };
+
+        l_adjw_prevent {
             layers = <ADJW>;
             input-processors = 
-                <&sensor_rotation>,
-                <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT)>,
-                <&zip_temp_layer AML 100000>,
-                <&zip_xy_scaler 60 100>; // スケーリング（60/100）
+                <&zip_xy_scaler 0 1>;
         };
 
         /* ==========================================================
