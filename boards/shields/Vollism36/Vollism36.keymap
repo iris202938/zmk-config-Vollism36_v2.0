@@ -5479,6 +5479,7 @@
                     tap-ms = <30>;
                     bindings
                         = <&macro_tap &kp K_APP>
+                        , <&macro_wait_time 80>
                         , <&macro_tap &kp LALT>
                         , <&macro_wait_time 80>
                         , <&macro_tap &kp T>
