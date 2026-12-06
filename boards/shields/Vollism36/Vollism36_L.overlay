@@ -565,7 +565,7 @@
             input-processors = 
                 <&sensor_rotation>, 
                 <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT)>,
-                <&zip_xy_scaler 100 100>,
+                <&zip_xy_scaler 50 100>,
                 <&xy_to_keys>;
             process-next;
         };
