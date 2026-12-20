@@ -14,6 +14,12 @@
         &tog_ls {
             layout-maps = <&layout_shift_map_us_to_jis>;
         };
+        &tog_ls_on {
+            layout-maps = <&layout_shift_map_us_to_jis>;
+        };
+        &tog_ls_off {
+            layout-maps = <&layout_shift_map_us_to_jis>;
+        };
 
         #define QWE 0
         #define NIC 1
@@ -3778,6 +3784,19 @@
                         , <&macro_wait_time 30> // ここで30ミリ秒待機
                         , <&kp  INT5>
                         , <&kp  LANG2>;
+                };
+
+                layout_shift_jis_on: layout_shift_jis_on {
+                    compatible = "zmk,behavior-macro";
+                    label = "layout_shift_jis_on";
+                    #binding-cells = <0>;
+                    bindings = <&tog_ls_on>;
+                };
+                layout_shift_jis_off: layout_shift_jis_off {
+                    compatible = "zmk,behavior-macro";
+                    label = "layout_shift_jis_off";
+                    #binding-cells = <0>;
+                    bindings = <&tog_ls_off>;
                 };
 
                 bt0_lQWE: bt0_lQWE { // Bluetoothプロファイル0を選択し、レイヤーQWEを有効化
