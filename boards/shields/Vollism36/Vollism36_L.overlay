@@ -545,7 +545,7 @@
             input-processors =
                 <&sensor_rotation>,
                 <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT)>,
-                // <&zip_temp_layer AML 100000>,
+                <&zip_temp_layer AML 100000>,
                 <&zip_xy_scaler 25 100>;
         };
 
@@ -569,7 +569,7 @@
             input-processors =
                 <&sensor_rotation>,
                 <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT)>,
-                // <&zip_temp_layer AML 100000>,
+                <&zip_temp_layer AML 100000>,
                 <&zip_xy_scaler 25 100>;
         };
 
@@ -593,7 +593,7 @@
             input-processors =
                 <&sensor_rotation>,
                 <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT)>,
-                // <&zip_temp_layer AML 100000>,
+                <&zip_temp_layer AML 100000>,
                 <&zip_xy_scaler 25 100>;
         };
 
