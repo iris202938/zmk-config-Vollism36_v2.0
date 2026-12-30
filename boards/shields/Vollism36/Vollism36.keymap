@@ -1447,6 +1447,12 @@
                     layers = <LWR LWRL LWRW>;
                     bindings = <&macro_RIGHT>;
                 };
+                combo_CHECK {
+                    timeout-ms = <50>;
+                    key-positions = <19 17>;
+                    layers = <RSE RSEL RSEW>;
+                    bindings = <&macro_CHECK>;
+                };
             };
 
             behaviors {
@@ -2289,11 +2295,11 @@
                 bindings = <&kp Z>, <&kp K>;
                 };
 
-                macro_RIGHT: macro_RIGHT{
+                macro_CHECK: macro_CHECK{
                 compatible = "zmk,behavior-macro";
-                label = "macro_RIGHT";
+                label = "macro_CHECK"; //chextsu
                 #binding-cells = <0>;
-                bindings = <&kp Z>, <&kp L>;
+                bindings = <&kp C>, <&kp H>, <&kp E>, <&kp X>, <&kp T>, <&kp S>, <&kp U>;
                 };
 
                 // LANG1用のHold-Tap: ホールドで指定Layer, タップでマクロ(t_lang1)
