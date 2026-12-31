@@ -1425,31 +1425,31 @@
 
                 combo_LEFT {
                     timeout-ms = <50>;
-                    key-positions = <19 14>;
+                    key-positions = <14 19>;
                     layers = <LWR LWRL LWRW>;
                     bindings = <&macro_LEFT>;
                 };
                 combo_DOWN {
                     timeout-ms = <50>;
-                    key-positions = <19 15>;
+                    key-positions = <15 19>;
                     layers = <LWR LWRL LWRW>;
                     bindings = <&macro_DOWN>;
                 };
                 combo_UP {
                     timeout-ms = <50>;
-                    key-positions = <19 16>;
+                    key-positions = <16 19>;
                     layers = <LWR LWRL LWRW>;
                     bindings = <&macro_UP>;
                 };
                 combo_RIGHT {
                     timeout-ms = <50>;
-                    key-positions = <19 17>;
+                    key-positions = <17 19>;
                     layers = <LWR LWRL LWRW>;
                     bindings = <&macro_RIGHT>;
                 };
                 combo_CHECK {
                     timeout-ms = <50>;
-                    key-positions = <19 17>;
+                    key-positions = <17 19>;
                     layers = <RSE RSEL RSEW>;
                     bindings = <&macro_CHECK>;
                 };
