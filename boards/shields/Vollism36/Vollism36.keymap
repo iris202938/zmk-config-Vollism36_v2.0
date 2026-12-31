@@ -2295,6 +2295,13 @@
                 bindings = <&kp Z>, <&kp K>;
                 };
 
+                macro_RIGHT: macro_RIGHT{
+                compatible = "zmk,behavior-macro";
+                label = "macro_RIGHT";
+                #binding-cells = <0>;
+                bindings = <&kp Z>, <&kp L>;
+                };
+
                 macro_CHECK: macro_CHECK{
                 compatible = "zmk,behavior-macro";
                 label = "macro_CHECK"; //chextsu
