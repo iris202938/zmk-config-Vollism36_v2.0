@@ -3974,10 +3974,10 @@
                     #binding-cells = <0>;
                     bindings = <&to QWE &out OUT_BLE &bt BT_SEL 4 &to NIC>;
                 };
-                bt4_lLIN: bt4_lLIN { // Bluetoothプロファイル4を選択し、レイヤーLINを有効化
+                bt4_lLIN: bt4_lLIN { // Bluetoothプロファイル4を選択し、レイヤーLINを有効化､layout_shift_jis_on
                     compatible = "zmk,behavior-macro";
                     #binding-cells = <0>;
-                    bindings = <&to QWE &out OUT_BLE &bt BT_SEL 4 &to LIN>;
+                    bindings = <&to QWE &out OUT_BLE &bt BT_SEL 4 &to LIN &tog_ls_on>;
                 };
                 bt4_lNICL: bt4_lNICL { // Bluetoothプロファイル4を選択し、レイヤーNICLを有効化
                     compatible = "zmk,behavior-macro";
@@ -3989,10 +3989,10 @@
                     #binding-cells = <0>;
                     bindings = <&to QWE &out OUT_USB &to LIN>;
                 };
-                usb_lCAD: usb_lCAD { // USB接続を選択し、レイヤーCADを有効化
+                usb_lCAD: usb_lCAD { // USB接続を選択し、レイヤーCADを有効化､layout_shift_jis_on
                     compatible = "zmk,behavior-macro";
                     #binding-cells = <0>;
-                    bindings = <&to QWE &out OUT_USB &to CAD>;
+                    bindings = <&to QWE &out OUT_USB &to CAD &tog_ls_on>;
                 };
                 usb_lWIN: usb_lWIN { // USB接続を選択し、レイヤーWINを有効化
                     compatible = "zmk,behavior-macro";
