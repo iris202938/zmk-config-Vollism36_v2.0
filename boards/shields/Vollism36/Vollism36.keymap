@@ -93,7 +93,12 @@
                 // 10 11 12 13             14 15 16 17 18
                 // 19 20 21 22          23 24 25 26 27 28
                 //       29	30 31 32    33 34 35 
-
+                combo_bt BT_CLR_ALL {
+                    timeout-ms = <100>;
+                    key-positions = <4 5>;
+                    layers = <BLE>;
+                    bindings = <&bt BT_CLR_ALL>;
+                };
                 combo_to_LIN {
                     timeout-ms = <70>;
                     key-positions = <30 35>;
@@ -5955,7 +5960,7 @@
                 BLE {
                     bindings = <
                 // +---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------
-                    &clear_mods     &bootloader     &kp INT3        &kp INT6        &mkp MB2                                        &bt BT_CLR_ALL  &m_hi_con   	&kp GRAVE       &bootloader     &sys_reset
+                    &clear_mods     &bootloader     &kp INT3        &kp INT6        &mkp MB2                                        &none           &m_hi_con   	&kp GRAVE       &bootloader     &sys_reset
                     &kp LC(LG(T))   &kp LC(LG(C))   &kp LC(LG(P))   &kp LC(LG(G))                                                   &trans          &kp LC(LG(E))   &kp LC(LG(A))   &kp LC(LG(L))   &kp LC(LG(X))
                     &bt BT_SEL 0    &bt BT_SEL 1    &bt BT_SEL 2    &bt BT_SEL 3                                    &bootloader     &bootloader     &bt4_lCAD       &kp TILDE       &kp TILDE2      &tog_ls
                                                     &trans          &trans          &mkp MB3        &mkp MB1        &bt BT_CLR      &kp LA(LG(G))   &trans
